@@ -38,7 +38,6 @@ dev = [
     "ruff",
     "bump-my-version",
     "pygments",  # example app: "The code behind this page"
-    "django-bootstrap5",  # example app base template (no longer pulled in by django-crud-views 1.0)
 ]
 
 [build-system]

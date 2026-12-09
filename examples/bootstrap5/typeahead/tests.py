@@ -2,6 +2,7 @@ import html
 import re
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
@@ -179,6 +180,34 @@ class TaskPickModalTest(TypeaheadTestCase):
         self.assertEqual(resp.status_code, 422)  # crud_views re-renders an invalid modal form as 422
         self.other_task.refresh_from_db()
         self.assertIsNone(self.other_task.assignee)
+
+
+class TaskActionPermissionTest(TypeaheadTestCase):
+    """quick_assign and pick_assignee edit a task, so they need change on the team, like task update."""
+
+    ACTIONS = ("update", "quick_assign", "pick_assignee")
+
+    def login_with(self, *codenames):
+        user = get_user_model().objects.create_user("t-editor")
+        user.user_permissions.set(Permission.objects.filter(codename__in=codenames))
+        self.client.force_login(user)
+
+    def test_without_change_on_team_actions_are_hidden_and_forbidden(self):
+        self.login_with("view_team", "view_task", "change_task")
+        listing = self.client.get(self.url("list"))
+        self.assertEqual(listing.status_code, 200)
+        for key in self.ACTIONS:
+            with self.subTest(key):
+                self.assertNotContains(listing, self.url(key, pk=self.task.pk))
+                self.assertEqual(self.client.get(self.url(key, pk=self.task.pk)).status_code, 403)
+
+    def test_with_change_on_team_actions_are_offered_and_allowed(self):
+        self.login_with("view_team", "change_team", "view_task", "change_task")
+        listing = self.client.get(self.url("list"))
+        for key in self.ACTIONS:
+            with self.subTest(key):
+                self.assertContains(listing, self.url(key, pk=self.task.pk))
+                self.assertEqual(self.client.get(self.url(key, pk=self.task.pk)).status_code, 200)
 
 
 class AboutTest(TypeaheadTestCase):

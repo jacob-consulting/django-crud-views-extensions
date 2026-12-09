@@ -109,6 +109,17 @@ class EventFormTest(EventTestCase):
                 self.assertEqual(self.event.doors_open, datetime.time(18, 30))
                 self.assertEqual(timezone.localtime(self.event.starts_at), local_starts)
 
+    def test_success_message_renders_as_alert(self):
+        url = reverse("event-update", kwargs={"pk": self.event.pk})
+        html = self.client.get(url).content.decode()
+        data = self.payload(
+            title="Renamed meetup",
+            **{f: picker_input(html, f)["value"] for f in ("day", "doors_open", "starts_at", "ends_at")},
+        )
+        resp = self.client.post(url, data, follow=True)
+        self.assertContains(resp, 'role="alert"')
+        self.assertContains(resp, "Renamed meetup")
+
     def test_end_before_start_rerenders_with_error_and_values(self):
         url = reverse("event-update", kwargs={"pk": self.event.pk})
         html = self.client.get(url, HTTP_ACCEPT_LANGUAGE="de").content.decode()
