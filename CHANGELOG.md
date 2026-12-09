@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-12-09
+
 ### Changed
 - Example app: loads Bootstrap 5.3.8 from the CDN and renders flash messages with `{% cv_messages %}`, like
   django-crud-views' own example, so `django-bootstrap5` is gone from the `dev` extra and the demo requirements.
