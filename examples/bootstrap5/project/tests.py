@@ -35,6 +35,13 @@ class ProjectTest(TestCase):
     def test_system_checks_pass(self):
         call_command("check", fail_level="WARNING")
 
+    def test_base_template_needs_no_django_bootstrap5(self):
+        """django-crud-views 1.0 dropped django-bootstrap5; the example loads Bootstrap itself, like core's example."""
+        self.assertNotIn("django_bootstrap5", settings.INSTALLED_APPS)
+        html = self.client.get(reverse("home")).content.decode()
+        self.assertIn("bootstrap@5.3.8/dist/css/bootstrap.min.css", html)
+        self.assertIn("bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js", html)
+
     def test_object_detail_group_icons_name_their_library(self):
         """django-crud-views 1.0 renders an unprefixed group icon as a raw CSS class, i.e. invisibly."""
         import datetimepicker.views

@@ -68,7 +68,7 @@ class EventUpdateView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, UpdateView
 class EventQuickEditView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, CustomFormViewPermissionRequired):
     """The same EventForm in a crud_views modal. Pickers activate because init.js re-runs on cv:modal:loaded.
 
-    UpdateView does not support modals in django-crud-views 0.29, so this is a custom form view editing the instance.
+    crud_views' UpdateView does not support modals (as of 1.0), so this is a custom form view editing the instance.
     """
 
     cv_viewset = cv_event

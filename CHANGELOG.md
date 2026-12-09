@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Example app: loads Bootstrap 5.3.8 from the CDN and renders flash messages with `{% cv_messages %}`, like
+  django-crud-views' own example, so `django-bootstrap5` is gone from the `dev` extra and the demo requirements.
+  New tests pin that the custom `quick_assign` / `pick_assignee` actions need `change` on the team.
+
 ## [0.5.0] — 2026-12-09
 
 ### Changed
