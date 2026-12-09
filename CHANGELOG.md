@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-09
+
 ### Changed
 - **Breaking:** requires django-crud-views >= 1.0.0rc1 (was >= 0.29). The widget apps need no code changes; see the
   [django-crud-views 1.0 migration guide](https://django-crud-views.readthedocs.io/en/latest/migrating-1.0/) for
