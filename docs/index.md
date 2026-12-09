@@ -12,7 +12,7 @@ Public import paths (`crud_views_widget_<name>.<module>`) and settings keys (`CR
 ## Requirements
 
 - Python 3.12 or newer
-- django-crud-views 0.29 or newer
+- django-crud-views 1.0.0rc1 or newer
 - jQuery, for the datetimepicker only
 
 ## Apps
