@@ -44,7 +44,7 @@ class TeamListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionRequir
 
 class TeamDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
     cv_viewset = cv_team
-    cv_property_display = [{"title": _("Team"), "icon": "people-group", "properties": ["name"]}]
+    cv_property_display = [{"title": _("Team"), "icon": "fas:people-group", "properties": ["name"]}]
 
 
 # --------------------------------------------------------------------------- Task (child of Team)
@@ -77,7 +77,7 @@ class TaskListView(BreadcrumbMixin, ListViewTableMixin, ListViewTableFilterMixin
 
 class TaskDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
     cv_viewset = cv_task
-    cv_property_display = [{"title": _("Task"), "icon": "list-check", "properties": ["title", "team", "assignee"]}]
+    cv_property_display = [{"title": _("Task"), "icon": "fas:list-check", "properties": ["title", "team", "assignee"]}]
 
 
 class TaskCreateView(

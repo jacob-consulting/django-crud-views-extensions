@@ -12,8 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   [django-crud-views 1.0 migration guide](https://django-crud-views.readthedocs.io/en/latest/migrating-1.0/) for
   your own project.
 - Example app: the nested `task` ViewSet declares ancestor permissions for its custom `quick_assign` and
-  `pick_assignee` actions (`change` on the team, like task update), uses the `"lg"` modal-size token and drops the
-  removed `CRUD_VIEWS_OBJECT_DETAIL_ICONS_*` settings. `django-bootstrap5`, no longer pulled in by django-crud-views,
+  `pick_assignee` actions (`change` on the team, like task update), uses the `"lg"` modal-size token, drops the
+  removed `CRUD_VIEWS_OBJECT_DETAIL_ICONS_*` settings and prefixes its object-detail group icons (`fas:calendar`). `django-bootstrap5`, no longer pulled in by django-crud-views,
   is now listed in the `dev` extra and the demo requirements.
 
 ## [0.4.0] — 2026-11-21

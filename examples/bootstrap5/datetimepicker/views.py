@@ -45,7 +45,7 @@ class EventListView(BreadcrumbMixin, ListViewTableMixin, ListViewTableFilterMixi
 class EventDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
     cv_viewset = cv_event
     cv_property_display = [
-        {"title": _("Event"), "icon": "calendar", "properties": ["title", "day", "doors_open", "starts_at", "ends_at"]},
+        {"title": _("Event"), "icon": "fas:calendar", "properties": ["title", "day", "doors_open", "starts_at", "ends_at"]},
     ]
 
 
@@ -122,7 +122,7 @@ class PickerVariantDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequire
     cv_property_display = [
         {
             "title": _("Picker variant"),
-            "icon": "sliders",
+            "icon": "fas:sliders",
             "properties": [
                 "name",
                 "this_year",
