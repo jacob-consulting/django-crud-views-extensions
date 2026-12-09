@@ -111,8 +111,6 @@ DJANGO_TABLES2_TEMPLATE = "crud_views/table/bootstrap5.html"
 # crud_views_object_detail
 CRUD_VIEWS_OBJECT_DETAIL_TEMPLATE_PACK_LAYOUT = "split-card"
 CRUD_VIEWS_OBJECT_DETAIL_TEMPLATE_PACK_TYPES = "default"
-CRUD_VIEWS_OBJECT_DETAIL_ICONS_LIBRARY = "fontawesome"
-CRUD_VIEWS_OBJECT_DETAIL_ICONS_TYPE = "solid"
 
 # crud_views_widget_datetimepicker — CDN delivery (package default); DEFAULTS apply to every picker
 CRUD_VIEWS_DATETIMEPICKER = {

@@ -14,7 +14,7 @@ from crud_views.lib.views import (
     UpdateViewPermissionRequired,
 )
 from crud_views.lib.views.form import CustomFormViewPermissionRequired
-from crud_views.lib.viewset import ParentViewSet, ViewSet
+from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy, ParentViewSet, ViewSet
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
 from project.views import BreadcrumbMixin
 
@@ -49,7 +49,16 @@ class TeamDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
 
 # --------------------------------------------------------------------------- Task (child of Team)
 
-cv_task = ViewSet(model=Task, name="task", parent=ParentViewSet(name="team"), icon_header="fa-solid fa-list-check")
+# quick_assign and pick_assignee edit a task: they need what task update needs (change on the team).
+_EDIT_TASK = AncestorPermissions(nearest="change", higher="view")
+
+cv_task = ViewSet(
+    model=Task,
+    name="task",
+    parent=ParentViewSet(name="team"),
+    icon_header="fa-solid fa-list-check",
+    ancestor_policy=AncestorPolicy(actions={"quick_assign": _EDIT_TASK, "pick_assignee": _EDIT_TASK}),
+)
 
 
 class TaskTable(Table):
@@ -93,7 +102,7 @@ class TaskQuickAssignView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, Custom
     cv_path = "quick-assign"
     cv_permission = "change"
     cv_modal = True
-    cv_modal_size = "modal-lg"
+    cv_modal_size = "lg"
     form_class = TaskForm
     cv_icon_action = "fa-solid fa-user-check"
     cv_action_label_template_code = _("Quick assign")

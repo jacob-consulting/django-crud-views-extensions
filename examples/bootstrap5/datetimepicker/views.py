@@ -72,7 +72,7 @@ class EventQuickEditView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, CustomF
     cv_path = "quick-edit"
     cv_permission = "change"
     cv_modal = True
-    cv_modal_size = "modal-lg"
+    cv_modal_size = "lg"
     form_class = EventForm
     cv_icon_action = "fa-solid fa-bolt"
     cv_action_label_template_code = _("Quick edit")
