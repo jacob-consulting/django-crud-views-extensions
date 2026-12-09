@@ -35,6 +35,18 @@ class ProjectTest(TestCase):
     def test_system_checks_pass(self):
         call_command("check", fail_level="WARNING")
 
+    def test_object_detail_group_icons_name_their_library(self):
+        """django-crud-views 1.0 renders an unprefixed group icon as a raw CSS class, i.e. invisibly."""
+        import datetimepicker.views
+        import typeahead.views
+
+        for module in (datetimepicker.views, typeahead.views):
+            for view in vars(module).values():
+                for group in getattr(view, "cv_property_display", None) or []:
+                    if isinstance(group, dict) and group.get("icon"):
+                        with self.subTest(view=view.__name__, icon=group["icon"]):
+                            self.assertRegex(group["icon"], r"^fa[srb]:")
+
     def test_home_renders_every_feature_card(self):
         resp = self.client.get(reverse("home"))
         self.assertEqual(resp.status_code, 200)
