@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 
 [[package]]
@@ -181,14 +181,14 @@ wheels = [
 
 [[package]]
 name = "django-bootstrap5"
-version = "26.2"
+version = "26.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/31/bd9e6acdf959d5e19757026c206a6bdfceec3001ee85bb1f9799ce304f87/django_bootstrap5-26.2.tar.gz", hash = "sha256:12331059c8230ba372ffaad990a706151e1ad8f721a870aa2e862cf6746f0d33", size = 51468, upload-time = "2026-02-08T11:47:19.067Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9c/bb/bceb757caaf1c5fb5be32fa0cc30a791924ee420adb3856c07a313f9899c/django_bootstrap5-26.4.tar.gz", hash = "sha256:33b6b13096ac22220a84615f389886df19b49508b1e5a6360dd26e8b7b5606fe", size = 83829, upload-time = "2026-10-11T09:51:19.951Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7a/79/d4b547849a86f450b1f1fb77f306da5d7844aba45f4aa10450d375fc26f5/django_bootstrap5-26.2-py3-none-any.whl", hash = "sha256:179af37c59f4e9b1070fc650f30961c5d903c2c0ad60280ad5b63ed394f68658", size = 26851, upload-time = "2026-02-08T11:47:20.198Z" },
+    { url = "https://files.pythonhosted.org/packages/48/c1/215ffc3efa11d98cc01b6bff378ea4aa54c79d74315728938c327afe5c98/django_bootstrap5-26.4-py3-none-any.whl", hash = "sha256:252aba43c7bc3bde363a77bc7d0cf27c7b337afe30dfd32e90bce8961c505198", size = 28388, upload-time = "2026-10-11T09:51:19.011Z" },
 ]
 
 [[package]]
@@ -205,12 +205,11 @@ wheels = [
 
 [[package]]
 name = "django-crud-views"
-version = "0.29.0"
+version = "1.0.0rc1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "crispy-bootstrap5" },
     { name = "django" },
-    { name = "django-bootstrap5" },
     { name = "django-crispy-forms" },
     { name = "django-filter" },
     { name = "django-tables2" },
@@ -218,9 +217,9 @@ dependencies = [
     { name = "python-box" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/01/1e/362dbfccc537297e8e073c500c53251257d73bdf7ac47e345a04a49ace97/django_crud_views-0.29.0.tar.gz", hash = "sha256:f867a04ee814669c1bcc671b80054281dc89e4b8ca6099cdf3d0900dc073f33b", size = 2555435, upload-time = "2026-10-12T17:01:29.274Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f0/aa/86093a33927e6030482620a256869218bc1a1beab86991e2fe3563cd7a31/django_crud_views-1.0.0rc1.tar.gz", hash = "sha256:5c56a568287869b6f7e5fe7c90a5a90861d1829ea571313891a10ab257eda5b2", size = 4183655, upload-time = "2026-12-08T08:55:57.418Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/96/ed/dd45a65714a46afff424ffc9ce9fe44f31e792069cec9d2f92d7e9bd2af8/django_crud_views-0.29.0-py3-none-any.whl", hash = "sha256:619850723a3e347b569844d6d7e71bcb41c0aa187c491fe51c11a17da2272356", size = 214376, upload-time = "2026-10-12T17:01:27.518Z" },
+    { url = "https://files.pythonhosted.org/packages/59/74/ec7e4a37bcd7ceb3cf2ce734242568ea014ecb6ce4ca36b5ff4a3bdf4638/django_crud_views-1.0.0rc1-py3-none-any.whl", hash = "sha256:20d44b4bd4f09940504cc6181a30b8993f40356cd99c3cb3d7bcb79212432830", size = 459765, upload-time = "2026-12-08T08:55:55.373Z" },
 ]
 
 [[package]]
@@ -234,6 +233,7 @@ dependencies = [
 [package.optional-dependencies]
 dev = [
     { name = "bump-my-version" },
+    { name = "django-bootstrap5" },
     { name = "django-pipeline" },
     { name = "pygments" },
     { name = "pytest" },
@@ -246,7 +246,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "bump-my-version", marker = "extra == 'dev'" },
-    { name = "django-crud-views", specifier = ">=0.29.0" },
+    { name = "django-bootstrap5", marker = "extra == 'dev'" },
+    { name = "django-crud-views", specifier = ">=1.0.0rc1" },
     { name = "django-pipeline", marker = "extra == 'dev'" },
     { name = "pygments", marker = "extra == 'dev'" },
     { name = "pytest", marker = "extra == 'dev'" },

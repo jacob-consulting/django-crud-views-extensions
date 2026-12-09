@@ -85,7 +85,7 @@ At render time (per request) each widget serialises its merged config to JSON in
 `xdsoft-datetime-config` attribute. `init.js` activates every `input[xdsoft-datetime-config]` on document
 ready, and again whenever django-crud-views dispatches `cv:modal:loaded` on `#cv-modal` after injecting
 modal content, so pickers work inside crud-views modals. It also listens for the `cv:formset:row-added` event
-that django-crud-views (0.29.4 and later) dispatches on every formset row added after page load, so pickers in
+that django-crud-views dispatches on every formset row added after page load, so pickers in
 rows added with a formset's add button work too.
 
 !!! note

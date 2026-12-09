@@ -13,7 +13,7 @@ Currently ships two apps: `crud_views_widget_datetimepicker` (form widgets wrapp
 xdsoft jQuery DateTimePicker) and `crud_views_widget_typeahead` (server-backed type-ahead
 select: lookup registry, signed tokens, one JSON endpoint, vanilla JS).
 
-Depends on `django-crud-views >= 0.29` (the **asset registry** arrived in 0.11). There
+Depends on `django-crud-views >= 1.0.0rc1` (the **asset registry** arrived in 0.11). There
 is no `[tool.uv.sources]` override: local dev and CI both resolve django-crud-views from
 PyPI via `uv.lock`. To test against an unreleased sibling checkout, temporarily install
 it editable (`uv pip install -e ../django-crud-views`).
@@ -21,7 +21,7 @@ it editable (`uv pip install -e ../django-crud-views`).
 ## Commands
 
 ```bash
-uv run pytest                          # full suite (223 tests, ~0.46s)
+uv run pytest                          # full suite (235 tests, ~0.46s)
 uv run pytest tests/test_widgets.py    # one file
 uv run pytest -k pipeline              # by keyword
 uv run ruff check . && uv run ruff format .   # lint + format (line-length 120, double quotes)

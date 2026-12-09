@@ -19,7 +19,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "django-crud-views>=0.29.0",
+    "django-crud-views>=1.0.0rc1",
 ]
 
 [project.urls]
@@ -38,6 +38,7 @@ dev = [
     "ruff",
     "bump-my-version",
     "pygments",  # example app: "The code behind this page"
+    "django-bootstrap5",  # example app base template (no longer pulled in by django-crud-views 1.0)
 ]
 
 [build-system]
